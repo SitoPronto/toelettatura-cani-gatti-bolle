@@ -1,0 +1,16 @@
+{
+  "name": "Toelettatura Cani Gatti e Bolle",
+  "short_name": "Cani Gatti e Bolle",
+  "description": "Toelettatura per cani e gatti a Zepponami, Montefiascone (VT).",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f47b33",
+  "theme_color": "#0c4246",
+  "icons": [
+    { "src": "assets/icons/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "assets/icons/icona-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "assets/icons/icona-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

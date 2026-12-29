@@ -1,0 +1,148 @@
+/* Toelettatura Cani Gatti e Bolle · colori, caratteri, testata, apertura, barra del telefono */
+@font-face { font-family: Titoli; src: url(../fonts/titoli.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Testo; src: url(../fonts/testo.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+/* stesse proporzioni del carattere vero: finché non arriva, niente salti di riga */
+@font-face { font-family: Riserva; src: local("Arial"), local("Roboto"); font-weight: 400; size-adjust: 94.4%; ascent-override: 102.2%; descent-override: 26.5%; line-gap-override: 0%; }
+@font-face { font-family: Riserva; src: local("Arial Bold"), local("Roboto Bold"); font-weight: 600 700; size-adjust: 90.2%; ascent-override: 107%; descent-override: 27.7%; line-gap-override: 0%; }
+
+:root {
+  --arancio: #f47b33; --arancio-2: #dd6420;
+  --petrolio: #0c4246; --petrolio-2: #08343a;
+  --schiuma: #fffbf4; --sapone: #ffc83d; --inchiostro: #24110a;
+  --lato: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); --barra: 76px; --alto: 100vh;
+  --titoli: Titoli, "Cooper Black", Georgia, serif;
+  --testo: Testo, Riserva, system-ui, sans-serif;
+}
+@supports (height: 1svh) { :root { --alto: 100svh; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--arancio); color: var(--inchiostro); font: 400 1.125rem/1.45 var(--testo); overflow-x: hidden; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
+h1, h2 { font: 400 1em/1 var(--titoli); text-wrap: balance; }
+p, dd, small { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+img, canvas, svg { display: block; max-width: 100%; }
+button, select { font: inherit; color: inherit; }
+a, button, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--fuoco, var(--inchiostro)); outline-offset: 3px; border-radius: 6px; }
+.solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.simboli { position: absolute; }
+.salta { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 12px 18px; background: var(--schiuma); border-radius: 10px; }
+.salta:focus { top: 12px; }
+.ico { width: 1.35em; height: 1.35em; flex: none; }
+
+.anteprima { background: var(--petrolio); color: var(--schiuma); font-size: clamp(.72rem, 3.4vw, .84rem); line-height: 1.3; text-align: center; text-wrap: balance; padding: 7px 16px; }
+
+/* ---- testata: il nome è il menu ---- */
+.testa { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px var(--lato) 0; }
+.nome { font: 400 clamp(.9rem, 5.9vw, 1.5rem)/1 var(--titoli); white-space: nowrap; }
+.nome__sopra { display: none; font: 600 .95rem/1 var(--testo); margin-bottom: -2px; }
+.nome a { display: inline-block; padding: 11px 0 10px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 2.5px no-repeat; transition: background-size .25s; }
+.nome a.qui { background-size: 100% 2.5px; }
+.adesso { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: clamp(.7rem, 4.4vw, 1.125rem); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.adesso::before, .luce::before { content: ""; flex: none; width: 15px; height: 15px; border-radius: 50%; border: 2.5px solid currentColor; }
+.adesso.aperto::before, .luce.aperto::before { background: var(--schiuma); box-shadow: inset -2px -2px 0 1px #0002; }
+
+/* ---- tasti a saponetta ---- */
+.tasto { --fondo: var(--petrolio); --riga: #ffffff3d; display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: .7em 1.5em; border: 0; border-radius: 24px; background: var(--fondo); color: var(--schiuma); box-shadow: inset 0 0 0 5px var(--fondo), inset 0 0 0 6.5px var(--riga); font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .2s; }
+.tasto:active { transform: scale(.97); }
+.tasto span { min-width: 0; }
+.tasto--chiama { white-space: nowrap; }
+.tasto--chiaro { --fondo: var(--schiuma); --riga: #24110a2e; color: var(--inchiostro); }
+.tasto--linea { background: none; color: inherit; box-shadow: inset 0 0 0 2.5px currentColor; }
+
+/* ---- apertura: il cane ---- */
+.cani { padding: 4px var(--lato) 56px; }
+.chi { display: block; font: 600 clamp(.95rem, 4.6vw, 1.125rem)/1.25 var(--testo); }
+.grande { display: block; margin-top: 6px; font-size: clamp(1.8rem, min(13.9vw, var(--alto) * .0825), 6.5rem); line-height: .95; }
+.intero { display: inline-block; }
+.scena { display: grid; justify-content: center; margin: 0 calc(var(--lato) * -1); }
+/* il cane occupa l'altezza che avanza: resta sempre in vista il tasto, e se c'è posto anche la riga sotto */
+.cane { --t: min(26.4vw, var(--alto) * .157); width: min(100vw, max(190px, 1.047 * max(var(--alto) - 316px - var(--t), min(239px, var(--alto) - 273px - var(--t)))), 660px); aspect-ratio: 890 / 850; height: auto; touch-action: pan-y; cursor: grab; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.cane:active { cursor: grabbing; }
+@media (min-width: 640px) { .grande { font-size: clamp(1.8rem, 13.9vw, 6.5rem); } .cane { --t: min(26.4vw, 197px); } }
+.scena > canvas, .gatti__scena > canvas { grid-area: 1 / 1; }
+canvas.sopra { pointer-events: none; }
+.mossa { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; text-align: center; }
+.mossa__prenota { display: none; }
+.mossa.fatto .mossa__prenota { display: inline-flex; }
+.mossa.fatto .mossa__ciuffo { background: none; color: inherit; box-shadow: inset 0 0 0 2.5px currentColor; }
+.mossa.fatto .ico { display: none; }
+.mossa__dopo { flex: 1 0 100%; min-height: 1.75rem; line-height: 1.75rem; }
+.fatto .mossa__dopo { font: 400 min(1.5rem, 6vw)/1.75rem var(--titoli); }
+.topo { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .dito { display: none; } .topo { display: inline; }
+  .nome a:hover { background-size: 100% 2.5px; }
+  .tasto:hover { --riga: #ffffff80; } .tasto--chiaro:hover { --riga: #24110a80; }
+  .tasto--linea:hover, .testa__chiama:hover, .mossa.fatto .mossa__ciuffo:hover { box-shadow: inset 0 0 0 4px currentColor; }
+}
+.subito { display: grid; gap: 12px; margin-top: 12px; padding-top: 20px; border-top: 2.5px solid currentColor; }
+.subito__ora strong { display: flex; align-items: center; gap: 9px; font-size: 1.25rem; line-height: 1.25; }
+.subito__tasti { display: none; }
+.subito__voto a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+.prima { margin-top: 40px; }
+.prima__titolo { font: 400 1.75rem/1.05 var(--titoli); }
+.prima__lista { display: grid; gap: 18px; margin-top: 16px; }
+.prima__lista dt { font-weight: 700; font-size: 1.2rem; line-height: 1.25; }
+
+/* ---- barra fissa del telefono ---- */
+.barra { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; font-size: clamp(.7rem, 4.5vw, 1.125rem); padding: 9px max(12px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: var(--schiuma); box-shadow: 0 -1px 0 #24110a26; }
+.barra a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 58px; border-radius: 22px; font-weight: 700; line-height: 1.1; text-decoration: none; }
+.barra .ico { width: 1.3em; height: 1.3em; }
+.barra__chiama { background: var(--petrolio); color: var(--schiuma); box-shadow: inset 0 0 0 5px var(--petrolio), inset 0 0 0 6.5px #ffffff3d; }
+.barra__chiama b { display: block; font: 400 1.25em/1 var(--titoli); }
+.barra__wa { box-shadow: inset 0 0 0 2.5px var(--petrolio); color: var(--petrolio); }
+
+.testa__chiama { display: none; }
+
+/* telefono coricato: titolo a sinistra, cane intero a destra */
+@media (max-width: 899px) and (max-height: 520px) and (orientation: landscape) {
+  .cani { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; column-gap: 24px; align-items: start; }
+  .grande { font-size: min(8.4vw, var(--alto) * .15); }
+  .scena { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .cane { width: max(210px, (var(--alto) - 165px) * 1.047); }
+  .mossa { justify-content: flex-start; text-align: left; }
+  .prima { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  :root { --lato: clamp(40px, 5vw, 96px); }
+  main > section { scroll-margin-top: 40px; }
+  #cani { scroll-margin-top: 200px; }
+  #dove { scroll-margin-top: 130px; }
+  .barra { display: none; }
+  .testa { position: sticky; top: 0; z-index: 15; padding-top: 10px; padding-bottom: 4px; background: var(--arancio); transition: background .3s, color .3s; }
+  .testa[data-colore=petrolio] { --fuoco: var(--sapone); background: var(--petrolio); color: var(--schiuma); }
+  .testa[data-colore=schiuma] { background: var(--schiuma); }
+  .testa[data-colore=sapone] { background: var(--sapone); }
+  .adesso { margin-left: auto; }
+  .testa__chiama { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-left: 16px; padding: 0 20px; border-radius: 18px; box-shadow: inset 0 0 0 2.5px currentColor; font-weight: 700; text-decoration: none; }
+  .nome__sopra { display: block; }
+  .nome { font-size: 2rem; }
+  .cani { display: grid; grid-template-columns: 1fr min(46vw, (var(--alto) - 19.4rem) * 1.047) 1fr; column-gap: 32px; align-items: end; padding-top: 6px; padding-bottom: 80px; }
+  h1 { grid-column: 1 / -1; text-align: center; }
+  .chi { font-size: 1.3rem; }
+  .grande { font-size: min(7.9vw, 10.5rem); margin-top: 6px; white-space: nowrap; }
+  .scena { grid-column: 2; grid-row: 2; margin: 0; }
+  .cane { width: 100%; }
+  .mossa { grid-column: 3; grid-row: 2; justify-content: flex-start; text-align: left; align-self: center; }
+  .mossa__dopo { min-height: 5.2rem; }
+  .fatto .mossa__dopo { font-size: 2.25rem; line-height: 2.5rem; }
+  .subito { grid-column: 1; grid-row: 2; align-self: center; border: 0; padding: 0; margin: 0; gap: 18px; }
+  .subito__tasti { display: grid; gap: 12px; justify-items: start; }
+  .prima { grid-column: 1 / -1; margin-top: 64px; }
+  .prima__titolo { font-size: 2.4rem; }
+  .prima__lista { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+}
+@media (min-width: 900px) and (max-width: 1239px) {
+  .cani { grid-template-columns: 252px minmax(0, 1fr) 216px; gap: 10px 20px; }
+  .cani .tasto { padding-inline: 1.15em; }
+  .cane { width: min(100%, (var(--alto) - 300px) * 1.047); min-width: 300px; }
+  .fatto .mossa__dopo { font-size: 1.8rem; line-height: 2.1rem; }
+}
+@media (min-width: 1600px) { html { font-size: 118%; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
